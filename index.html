@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shyambhu Mobile - Ganesh Puja Special Offer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            background: linear-gradient(45deg, #1e3c72, #2a5298, #6a11cb);
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff9a00, #f5f5f5, #00bcd4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 154, 0, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(0, 188, 212, 0.8), 0 0 30px rgba(0, 188, 212, 0.6); }
+        }
+        
+        .offer-title {
+            font-size: 2.8rem;
+            margin: 20px 0;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .ganesh-icon {
+            font-size: 4rem;
+            color: #ff9800;
+            margin: 20px 0;
+            animation: rotate 4s infinite linear;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .nav-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 20px;
+            min-width: 160px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 154, 0, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .nav-item i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ff9a00;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-image-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            transition: opacity 0.5s ease;
+        }
+        
+        .product-image.back {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .product-image-container:hover .product-image.front {
+            opacity: 0;
+        }
+        
+        .product-image-container:hover .product-image.back {
+            opacity: 1;
+        }
+        
+        .upload-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ff9a00;
+            line-height: 1.4;
+        }
+        
+        .product-desc {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #bdbdbd;
+            font-size: 1.1rem;
+        }
+        
+        .discount-price {
+            font-size: 1.4rem;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .discount-badge {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 106, 0, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 106, 0, 0.6);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff9a00;
+        }
+        
+        .footer p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .footer i {
+            color: #00bcd4;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .offer-title { font-size: 2rem; }
+            .navigation { gap: 10px; }
+            .nav-item { min-width: 130px; padding: 12px 15px; }
+            .product-card { width: 100%; max-width: 300px; margin: 0 auto; }
+            .product-image-container { width: 150px; height: 150px; }
+            .product-image { width: 120px; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">Shyambhu Mobile Repair & Electronics</h1>
+            <div class="ganesh-icon">
+                <i class="fas fa-om"></i>
+            </div>
+            <h2 class="offer-title">गणेश पूजा विशेष ऑफर</h2>
+        </div>
+
+        <div class="navigation">
+            <div class="nav-item active" data-category="charger">
+                <i class="fas fa-bolt"></i>
+                <div>चार्जर</div>
+            </div>
+            <div class="nav-item" data-category="airbuds">
+                <i class="fas fa-earbuds"></i>
+               <a href="airbuds.html"><div>एयरबड्स</div></a>
+            </div>
+            <div class="nav-item" data-category="neckbands">
+                
+               <a href="neckbands.html"> <div>नेकबैंड्स</div></a>
+            </div>
+            <div class="nav-item" data-category="speakers">
+               
+               <a href="bluetooth speaker.html"><div>ब्लूटूथ स्पीकर्स</div></a> 
+            </div>
+            <div class="nav-item" data-category="keypad">
+              <a href="keypadphone.html">
+                <div>कीपैड फोन</div></a>
+            </div>
+            <div class="nav-item" data-category="bulbs">
+               <a href="bulb tubelight.html">
+                <div>बल्ब & ट्यूब लाइट</div></a> 
+            </div>
+            <div class="nav-item" data-category="fans">
+              <a href="fan.html">
+                <div>पंखे</div></a>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <!-- Charger Product 1 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="144W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="144W Charger Back">
+                </div>
+               
+                <h3 class="product-name">144W Charger (Blue Flame 6 Months Guarantee) + Free MAK Power Bass Headphones</h3>
+                <p class="product-desc">High-speed charging with free premium bass headphones</p>
+                <div class="product-price">
+                    <span class="discount-price">₹449 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 2 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="85W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="85W Charger Back">
+                </div>
+             
+                <h3 class="product-name">85W Charger (Blue Flame 6 Months Guarantee) + Free MS Star Headphone</h3>
+                <p class="product-desc">Fast charging with free MS Star headphones</p>
+                <div class="product-price">
+                    <span class="discount-price">₹399 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 3 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="65W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="65W Charger Back">
+                </div>
+              
+                <h3 class="product-name">MS Star 65W Charger + Free KM-25 (KDM) Headphone</h3>
+                <p class="product-desc">Efficient charging with free KDM headphones</p>
+                <div class="product-price">
+                    <span class="discount-price">₹379 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 4 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="45W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="45W Charger Back">
+                </div>
+               
+                <h3 class="product-name">MS Star 45W Charger + Free KM-25 (KDM) Headphone</h3>
+                <p class="product-desc">Reliable charging with free KDM headphones</p>
+                <div class="product-price">
+                    <span class="discount-price">₹349 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 5 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="80W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="80W Charger Back">
+                </div>
+              
+                <h3 class="product-name">80W Charger (Walta) + Free MS Star Reeco Headphone</h3>
+                <p class="product-desc">Powerful charging with free Reeco headphones</p>
+                <div class="product-price">
+                    <span class="discount-price">₹389 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 6 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="30W Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="30W Charger Back">
+                </div>
+              
+                <h3 class="product-name">30W Charger (Walta)</h3>
+                <p class="product-desc">Compact and efficient charging solution</p>
+                <div class="product-price">
+                    <span class="discount-price">₹350 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 7 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="Car Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="Car Charger Back">
+                </div>
+               
+                <h3 class="product-name">33W Car Mobile Charger + Free 18W USB Cable (V8)</h3>
+                <p class="product-desc">Car charging with free USB cable</p>
+                <div class="product-price">
+                    <span class="discount-price">₹399 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 8 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="Car Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="Car Charger Back">
+                </div>
+              
+                <h3 class="product-name">3.4A Car Charger (Without Guarantee) + Free MS Star 33W USB Cable (Robot)</h3>
+                <p class="product-desc">Car charging solution with free USB cable</p>
+                <div class="product-price">
+                    <span class="discount-price">₹329 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 9 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="DC Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="DC Charger Back">
+                </div>
+             
+                <h3 class="product-name">Gati DC Charger + Free Volt (MAK POWER) USB Cable</h3>
+                <p class="product-desc">DC charging with free USB cable</p>
+                <div class="product-price">
+                    <span class="discount-price">₹229 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Charger Product 10 -->
+            <div class="product-card" data-category="charger">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Front+Image" class="product-image front" alt="DC Charger Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+Image" class="product-image back" alt="DC Charger Back">
+                </div>
+                
+                <h3 class="product-name">Walta DC Charger + Free Rocket (Walta) USB Cable</h3>
+                <p class="product-desc">DC charging with free Rocket USB cable</p>
+                <div class="product-price">
+                    <span class="discount-price">₹249 only</span>
+                </div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>हमसे संपर्क करें</h2>
+            <p>jhuthaam ,bharkatta road ,near petrol pump ,Birni ,Giridih,Jharkhand,825324</p>
+            <p> 9831367071</p>
+            <p> sandip kumar verma</p>
+            <p>खुलने का समय: सुबह 9:00 - रात 8:00 (सोम-शनि)</p>
+            <p>valid upto only 27 august</p>
+            <p><span class="pulse"></span> अभी खुला है - आज ही हमें मिलें!</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        const navItems = document.querySelectorAll('.nav-item');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                navItems.forEach(nav => nav.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Get the category to filter
+                const category = this.getAttribute('data-category');
+                
+                // Show/hide products based on category
+                productCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Add animation to product cards when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        productCards.forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+        
+        // Add click effect to buttons
+        const buttons = document.querySelectorAll('.cta-button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.innerHTML = 'जोड़ा गया <i class="fas fa-check"></i>';
+                this.style.background = 'linear-gradient(45deg, #4CAF50, #2E7D32)';
+                setTimeout(() => {
+                    this.innerHTML = 'अभी खरीदें';
+                    this.style.background = 'linear-gradient(45deg, #ff9a00, #ff6a00)';
+                }, 2000);
+            });
+        });
+        
+        // Image upload functionality
+        const uploadButtons = document.querySelectorAll('.upload-btn');
+        uploadButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('Image upload functionality would be implemented here. You can upload two images for this product.');
+            });
+        });
+    </script>
+</body>
+</html>

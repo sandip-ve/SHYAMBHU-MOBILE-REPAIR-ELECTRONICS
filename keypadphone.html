@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shyambhu Mobile - Ganesh Puja Special Offer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            background: linear-gradient(45deg, #1e3c72, #2a5298, #6a11cb);
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff9a00, #f5f5f5, #00bcd4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 154, 0, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(0, 188, 212, 0.8), 0 0 30px rgba(0, 188, 212, 0.6); }
+        }
+        
+        .offer-title {
+            font-size: 2.8rem;
+            margin: 20px 0;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .ganesh-icon {
+            font-size: 4rem;
+            color: #ff9800;
+            margin: 20px 0;
+            animation: rotate 4s infinite linear;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .nav-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 20px;
+            min-width: 160px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 154, 0, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .nav-item i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ff9a00;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-image-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            transition: opacity 0.5s ease;
+        }
+        
+        .product-image.back {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .product-image-container:hover .product-image.front {
+            opacity: 0;
+        }
+        
+        .product-image-container:hover .product-image.back {
+            opacity: 1;
+        }
+        
+        .upload-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ff9a00;
+            line-height: 1.4;
+        }
+        
+        .product-desc {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #bdbdbd;
+            font-size: 1.1rem;
+        }
+        
+        .discount-price {
+            font-size: 1.4rem;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .discount-badge {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .free-item {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .guarantee-badge {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 106, 0, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 106, 0, 0.6);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff9a00;
+        }
+        
+        .footer p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .footer i {
+            color: #00bcd4;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .offer-title { font-size: 2rem; }
+            .navigation { gap: 10px; }
+            .nav-item { min-width: 130px; padding: 12px 15px; }
+            .product-card { width: 100%; max-width: 300px; margin: 0 auto; }
+            .product-image-container { width: 150px; height: 150px; }
+            .product-image { width: 120px; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">Shyambhu Mobile Repair & Electronics</h1>
+            <div class="ganesh-icon">
+                <i class="fas fa-om"></i>
+            </div>
+            <h2 class="offer-title">गणेश पूजा विशेष ऑफर</h2>
+            <p style="font-size: 1.2rem; margin-top: 10px; color: #e0e0e0;">
+                सभी फोन में 6 महीने की गारंटी - खराब होने पर एक्सचेंज (Jio Bharat V4 को छोड़कर)
+            </p>
+        </div>
+
+        <div class="navigation">
+            <div class="nav-item" data-category="charger">
+                <i class="fas fa-bolt"></i>
+               <a href="index.html">
+                <div>चार्जर</div></a>
+            </div>
+            <div class="nav-item" data-category="airbuds">
+                 <i class="fas fa-earbuds"></i>
+              <a href="airbuds.html">
+                <div>एयरबड्स</div></a>
+            </div>
+            <div class="nav-item" data-category="neckbands">
+              <a href="neckbands.html">
+                <div>नेकबैंड्स</div></a>
+            </div>
+            <div class="nav-item" data-category="speakers">
+               <a href="bluetooth speaker.html">
+                <div>ब्लूटूथ स्पीकर्स</div></a>
+            </div>
+            <div class="nav-item active" data-category="keypad">
+                <i class="fas fa-mobile-alt"></i>
+                <div>कीपैड फोन</div>
+            </div>
+            <div class="nav-item" data-category="bulbs">
+              <a href="bulb tubelight.html"> <i class="fas fa-lightbulb"></i>
+                <div>बल्ब & ट्यूब लाइट</div></a> 
+            </div>
+            <div class="nav-item" data-category="fans">
+                <a href="fan.html"><i class="fas fa-fan"></i>
+                <div>पंखे</div></a>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <!-- Keypad Phone Product 1 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://images.fonearena.com/blog/wp-content/uploads/2024/10/Jio-Bharat-V4-4G.jpg" class="product-image front" alt="Jio Bharat V4 Front">
+                    <img src="https://cdn1.smartprix.com/rx-irrqUvLUa-w420-h420/jio-bharat-v4-4g.webp" class="product-image back" alt="Jio Bharat V4 Back">
+                </div>
+               
+                <h3 class="product-name">JIO BHARAT V4</h3>
+                <p class="product-desc">बेसिक 4G फीचर फोन जियो के सिम के साथ उपयोग के लिए उपयुक्त</p>
+                <div class="product-price">
+                    <span class="discount-price">₹899 only</span>
+                </div>
+                <div class="free-item">+ Free MTunes Premium Headphone</div>
+                <div class="guarantee-badge">No Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Keypad Phone Product 2 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://th.bing.com/th/id/OIP.WlKQC4_BUgTnc0P4KEsucgHaMA?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="product-image front" alt="Nokia 105 Front">
+                    <img src="https://images.priceoye.pk/nokia-105-2023-pakistan-priceoye-rqo7l-500x500.webp" class="product-image back" alt="Nokia 105 Back">
+                </div>
+              
+                <h3 class="product-name">NOKIA 105</h3>
+                <p class="product-desc">विश्वसनीय ब्रांड, लंबी बैटरी लाइफ और मजबूत बिल्ड क्वालिटी</p>
+                <div class="product-price">
+                    <span class="discount-price">₹1399 only</span>
+                </div>
+                <div class="free-item">+ Free MTunes Premium Headphone</div>
+                <div class="guarantee-badge">6 Months Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Keypad Phone Product 3 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/t/i/x/k1-sleek-k1-sleek-karbonn-original-imah66tchmkztwzx.jpeg?q=70" class="product-image front" alt="Karbonn K1 Sleek Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+View" class="product-image back" alt="Karbonn K1 Sleek Back">
+                </div>
+               
+                <h3 class="product-name">KARBONN K1 SLEEK</h3>
+                <p class="product-desc">स्लीक डिजाइन, बेहतरीन साउंड क्वालिटी और उन्नत फीचर्स</p>
+                <div class="product-price">
+                    <span class="discount-price">₹1299 only</span>
+                </div>
+                <div class="free-item">+ Free MTunes Premium Headphone</div>
+                <div class="guarantee-badge">6 Months Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Keypad Phone Product 4 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.jLUiZg9n2CULo2nRfoRTMgHaK3?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" class="product-image front" alt="Karbonn K121i Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+View" class="product-image back" alt="Karbonn K121i Back">
+                </div>
+               
+                <h3 class="product-name">KARBONN K121i</h3>
+                <p class="product-desc">कॉम्पैक्ट डिजाइन, उत्कृष्ट बैटरी बैकअप और उपयोग में आसान</p>
+                <div class="product-price">
+                    <span class="discount-price">₹999 only</span>
+                </div>
+                <div class="free-item">+ Free MTunes Premium Headphone</div>
+                <div class="guarantee-badge">6 Months Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Keypad Phone Product 5 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://cdn1.smartprix.com/rx-i0kC0H8lT-w280-h280/lvix-l1-4g.webp" class="product-image front" alt="Lvix 4G Phone Front">
+                    <img src="https://via.placeholder.com/150/0088CC/FFFFFF?text=Back+View" class="product-image back" alt="Lvix 4G Phone Back">
+                </div>
+               
+                <h3 class="product-name">LVIX 4G Phone (Jio Sim Use)</h3>
+                <p class="product-desc">4G सपोर्ट, जियो सिम के लिए अनुकूलित और बेहतरीन कनेक्टिविटी</p>
+                <div class="product-price">
+                    <span class="discount-price">₹1499 only</span>
+                </div>
+                <div class="free-item">+ Free KDM Premium Headphones (K220)</div>
+                <div class="guarantee-badge">6 Months Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+            
+            <!-- Keypad Phone Product 6 -->
+            <div class="product-card" data-category="keypad">
+                <div class="product-image-container">
+                    <img src="https://wowi.in/storage/2023/06/r4_0000_Layer-1-1.jpg" class="product-image front" alt="Wowi R3 R4 Front">
+                    <img src="https://wowi.in/storage/2023/06/r4_0003_Layer-4-1-900x777.jpg" class="product-image back" alt="Wowi R3 R4 Back">
+                </div>
+             
+                <h3 class="product-name">WOWI R3, R4</h3>
+                <p class="product-desc">आधुनिक डिजाइन, उन्नत फीचर्स और उत्कृष्ट परफॉर्मेंस</p>
+                <div class="product-price">
+                    <span class="discount-price">₹959 only</span>
+                </div>
+                <div class="free-item">+ Free KDM Premium Headphones</div>
+                <div class="guarantee-badge">6 Months Exchange Guarantee</div>
+                <button class="cta-button">अभी खरीदें</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>हमसे संपर्क करें</h2>
+            <p><i class="fas fa-map-marker-alt"></i> jhuthaam ,bharkatta road ,near petrol pump ,Birni ,Giridih,Jharkhand,825324</p>
+            <p><i class="fas fa-phone"></i> 9831367071</p>
+            <p><i class="fas fa-clock"></i> खुलने का समय: सुबह 9:00 - रात 8:00 (सोम-शनि)</p>
+            <p>sandip kumar verma </p>
+            <p><span class="pulse"></span> अभी खुला है - आज ही हमें मिलें!</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        const navItems = document.querySelectorAll('.nav-item');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                navItems.forEach(nav => nav.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Get the category to filter
+                const category = this.getAttribute('data-category');
+                
+                // Show/hide products based on category
+                productCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Add animation to product cards when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        productCards.forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+        
+        // Add click effect to buttons
+        const buttons = document.querySelectorAll('.cta-button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.innerHTML = 'जोड़ा गया <i class="fas fa-check"></i>';
+                this.style.background = 'linear-gradient(45deg, #4CAF50, #2E7D32)';
+                setTimeout(() => {
+                    this.innerHTML = 'अभी खरीदें';
+                    this.style.background = 'linear-gradient(45deg, #ff9a00, #ff6a00)';
+                }, 2000);
+            });
+        });
+        
+        // Image upload functionality
+        const uploadButtons = document.querySelectorAll('.upload-btn');
+        uploadButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('Image upload functionality would be implemented here. You can upload two images for this product.');
+            });
+        });
+
+        // Initially show only keypad phones (active category)
+        document.addEventListener('DOMContentLoaded', function() {
+            productCards.forEach(card => {
+                if (card.getAttribute('data-category') !== 'keypad') {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
